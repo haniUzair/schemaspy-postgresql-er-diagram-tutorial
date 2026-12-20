@@ -1,0 +1,4 @@
+# SchemaSpy jar, JDBC driver and local output (do not commit)
+schemaspy*.jar
+postgresql*.jar
+out/

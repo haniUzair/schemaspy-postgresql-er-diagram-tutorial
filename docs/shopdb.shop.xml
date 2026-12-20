@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="UTF-8"?><database name="shopdb" schema="shop" type="PostgreSQL - 19.0">
+   <sequences>
+      <sequence increment="1" name="address_address_id_seq" startValue="1"/>
+      <sequence increment="1" name="category_category_id_seq" startValue="1"/>
+      <sequence increment="1" name="country_country_id_seq" startValue="1"/>
+      <sequence increment="1" name="customer_customer_id_seq" startValue="1"/>
+      <sequence increment="1" name="orders_order_id_seq" startValue="1"/>
+      <sequence increment="1" name="payment_payment_id_seq" startValue="1"/>
+      <sequence increment="1" name="product_product_id_seq" startValue="1"/>
+      <sequence increment="1" name="review_review_id_seq" startValue="1"/>
+      <sequence increment="1" name="shipment_shipment_id_seq" startValue="1"/>
+      <sequence increment="1" name="supplier_supplier_id_seq" startValue="1"/>
+   </sequences>
+   <tables>
+      <table catalog="shopdb" name="address" numRows="100" remarks="" schema="shop" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('shop.address_address_id_seq'::regclass)" digits="0" id="0" name="address_id" nullable="false" remarks="" size="10" type="serial" typeCode="4">
+            <child catalog="shopdb" column="shipping_address_id" foreignKey="orders_shipping_address_id_fkey" implied="false" onDeleteCascade="false" schema="shop" table="orders"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="customer_id" nullable="false" remarks="" size="10" type="int4" typeCode="4">
+            <parent catalog="shopdb" column="customer_id" foreignKey="address_customer_id_fkey" implied="false" onDeleteCascade="true" schema="shop" table="customer"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="street" nullable="true" remarks="" size="2147483647" type="text" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="city" nullable="true" remarks="" size="2147483647" type="text" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="postal_code" nullable="true" remarks="" size="2147483647" type="text" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="false" digits="0" id="5" name="is_billing" nullable="true" remarks="" size="1" type="bool" typeCode="-7"/>
+         <primaryKey column="address_id" sequenceNumberInPK="1"/>
+         <index name="address_pkey" unique="true">
+            <column ascending="true" name="address_id"/>
+         </index>
+      </table>
+      <table catalog="shopdb" name="category" remarks="" schema="shop" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('shop.category_category_id_seq'::regclass)" digits="0" id="0" name="category_id" nullable="false" remarks="" size="10" type="serial" typeCode="4">
+            <child catalog="shopdb" column="parent_category_id" foreignKey="category_parent_category_id_fkey" implied="false" onDeleteCascade="false" schema="shop" table="category"/>
+            <child catalog="shopdb" column="category_id" foreignKey="product_category_id_fkey" implied="false" onDeleteCascade="false" schema="shop" table="product"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="name" nullable="false" remarks="" size="2147483647" type="text" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="parent_category_id" nullable="true" remarks="" size="10" type="int4" typeCode="4">
+            <parent catalog="shopdb" column="category_id" foreignKey="category_parent_category_id_fkey" implied="false" onDeleteCascade="false" schema="shop" table="category"/>
+         </column>
+         <primaryKey column="category_id" sequenceNumberInPK="1"/>
+         <index name="category_pkey" unique="true">
+            <column ascending="true" name="category_id"/>
+         </index>
+      </table>
+      <table catalog="shopdb" name="country" remarks="" schema="shop" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('shop.country_country_id_seq'::regclass)" digits="0" id="0" name="country_id" nullable="false" remarks="" size="10" type="serial" typeCode="4">
+            <child catalog="shopdb" column="country_id" foreignKey="customer_country_id_fkey" implied="false" onDeleteCascade="false" schema="shop" table="customer"/>
+            <child catalog="shopdb" column="country_id" foreignKey="supplier_country_id_fkey" implied="false" onDeleteCascade="false" schema="shop" table="supplier"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="name" nullable="false" remarks="" size="2147483647" type="text" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="iso_code" nullable="false" remarks="" size="2" type="bpchar" typeCode="1"/>
+         <primaryKey column="country_id" sequenceNumberInPK="1"/>
+         <index name="country_pkey" unique="true">
+            <column ascending="true" name="country_id"/>
+         </index>
+         <index name="country_name_key" unique="true">
+            <column ascending="true" name="name"/>
+         </index>
+      </table>
+      <table catalog="shopdb" name="customer" remarks="Registered shoppers" schema="shop" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('shop.customer_customer_id_seq'::regclass)" digits="0" id="0" name="customer_id" nullable="false" remarks="" size="10" type="serial" typeCode="4">
+            <child catalog="shopdb" column="customer_id" foreignKey="address_customer_id_fkey" implied="false" onDeleteCascade="true" schema="shop" table="address"/>
+            <child catalog="shopdb" column="customer_id" foreignKey="orders_customer_id_fkey" implied="false" onDeleteCascade="false" schema="shop" table="orders"/>
+            <child catalog="shopdb" column="customer_id" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="shop" table="review"/>
+            <child catalog="shopdb" column="customer_id" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="shop" table="v_order_totals"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="full_name" nullable="false" remarks="" size="2147483647" type="text" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="email" nullable="false" remarks="Login e-mail (PII)" size="2147483647" type="text" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="country_id" nullable="true" remarks="" size="10" type="int4" typeCode="4">
+            <parent catalog="shopdb" column="country_id" foreignKey="customer_country_id_fkey" implied="false" onDeleteCascade="false" schema="shop" table="country"/>
+         </column>
+         <column autoUpdated="false" defaultValue="now()" digits="6" id="4" name="created_at" nullable="true" remarks="" size="35" type="timestamptz" typeCode="93"/>
+         <primaryKey column="customer_id" sequenceNumberInPK="1"/>
+         <index name="customer_pkey" unique="true">
+            <column ascending="true" name="customer_id"/>
+         </index>
+         <index name="customer_email_key" unique="true">
+            <column ascending="true" name="email"/>
+         </index>
+      </table>
+      <table catalog="shopdb" name="order_item" remarks="" schema="shop" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="order_id" nullable="false" remarks="" size="10" type="int4" typeCode="4">
+            <parent catalog="shopdb" column="order_id" foreignKey="order_item_order_id_fkey" implied="false" onDeleteCascade="true" schema="shop" table="orders"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="product_id" nullable="false" remarks="" size="10" type="int4" typeCode="4">
+            <parent catalog="shopdb" column="product_id" foreignKey="order_item_product_id_fkey" implied="false" onDeleteCascade="false" schema="shop" table="product"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="quantity" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="null" digits="2" id="3" name="unit_price" nullable="false" remarks="" size="10" type="numeric" typeCode="2"/>
+         <primaryKey column="order_id" sequenceNumberInPK="1"/>
+         <primaryKey column="product_id" sequenceNumberInPK="2"/>
+         <index name="order_item_pkey" unique="true">
+            <column ascending="true" name="order_id"/>
+            <column ascending="true" name="product_id"/>
+         </index>
+         <checkConstraint constraint="(quantity &gt; 0)" name="order_item_quantity_check"/>
+      </table>
+      <table catalog="shopdb" name="orders" numRows="100" remarks="One row per checkout" schema="shop" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('shop.orders_order_id_seq'::regclass)" digits="0" id="0" name="order_id" nullable="false" remarks="" size="10" type="serial" typeCode="4">
+            <child catalog="shopdb" column="order_id" foreignKey="order_item_order_id_fkey" implied="false" onDeleteCascade="true" schema="shop" table="order_item"/>
+            <child catalog="shopdb" column="order_id" foreignKey="payment_order_id_fkey" implied="false" onDeleteCascade="false" schema="shop" table="payment"/>
+            <child catalog="shopdb" column="order_id" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="shop" table="shipment"/>
+            <child catalog="shopdb" column="order_id" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="shop" table="v_order_totals"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="customer_id" nullable="false" remarks="" size="10" type="int4" typeCode="4">
+            <parent catalog="shopdb" column="customer_id" foreignKey="orders_customer_id_fkey" implied="false" onDeleteCascade="false" schema="shop" table="customer"/>
+         </column>
+         <column autoUpdated="false" defaultValue="CURRENT_DATE" digits="0" id="2" name="order_date" nullable="false" remarks="" size="13" type="date" typeCode="91"/>
+         <column autoUpdated="false" defaultValue="'NEW'::text" digits="0" id="3" name="status" nullable="false" remarks="" size="2147483647" type="text" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="shipping_address_id" nullable="true" remarks="" size="10" type="int4" typeCode="4">
+            <parent catalog="shopdb" column="address_id" foreignKey="orders_shipping_address_id_fkey" implied="false" onDeleteCascade="false" schema="shop" table="address"/>
+         </column>
+         <primaryKey column="order_id" sequenceNumberInPK="1"/>
+         <index name="orders_pkey" unique="true">
+            <column ascending="true" name="order_id"/>
+         </index>
+         <index name="idx_orders_customer" unique="false">
+            <column ascending="true" name="customer_id"/>
+         </index>
+      </table>
+      <table catalog="shopdb" name="payment" numRows="100" remarks="" schema="shop" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('shop.payment_payment_id_seq'::regclass)" digits="0" id="0" name="payment_id" nullable="false" remarks="" size="10" type="serial" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="order_id" nullable="false" remarks="" size="10" type="int4" typeCode="4">
+            <parent catalog="shopdb" column="order_id" foreignKey="payment_order_id_fkey" implied="false" onDeleteCascade="false" schema="shop" table="orders"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="2" id="2" name="amount" nullable="false" remarks="" size="10" type="numeric" typeCode="2"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="method" nullable="true" remarks="" size="2147483647" type="text" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="6" id="4" name="paid_at" nullable="true" remarks="" size="35" type="timestamptz" typeCode="93"/>
+         <primaryKey column="payment_id" sequenceNumberInPK="1"/>
+         <index name="payment_pkey" unique="true">
+            <column ascending="true" name="payment_id"/>
+         </index>
+      </table>
+      <table catalog="shopdb" name="product" remarks="" schema="shop" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('shop.product_product_id_seq'::regclass)" digits="0" id="0" name="product_id" nullable="false" remarks="" size="10" type="serial" typeCode="4">
+            <child catalog="shopdb" column="product_id" foreignKey="order_item_product_id_fkey" implied="false" onDeleteCascade="false" schema="shop" table="order_item"/>
+            <child catalog="shopdb" column="product_id" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="shop" table="review"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="sku" nullable="false" remarks="" size="20" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="name" nullable="false" remarks="" size="2147483647" type="text" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="2" id="3" name="unit_price" nullable="false" remarks="" size="10" type="numeric" typeCode="2"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="category_id" nullable="true" remarks="" size="10" type="int4" typeCode="4">
+            <parent catalog="shopdb" column="category_id" foreignKey="product_category_id_fkey" implied="false" onDeleteCascade="false" schema="shop" table="category"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="supplier_id" nullable="true" remarks="" size="10" type="int4" typeCode="4">
+            <parent catalog="shopdb" column="supplier_id" foreignKey="product_supplier_id_fkey" implied="false" onDeleteCascade="false" schema="shop" table="supplier"/>
+         </column>
+         <primaryKey column="product_id" sequenceNumberInPK="1"/>
+         <index name="product_pkey" unique="true">
+            <column ascending="true" name="product_id"/>
+         </index>
+         <index name="idx_product_category" unique="false">
+            <column ascending="true" name="category_id"/>
+         </index>
+         <index name="product_sku_key" unique="true">
+            <column ascending="true" name="sku"/>
+         </index>
+         <checkConstraint constraint="(unit_price &gt;= (0)::numeric)" name="product_unit_price_check"/>
+      </table>
+      <table catalog="shopdb" name="review" numRows="60" remarks="Legacy table - no FK constraints declared" schema="shop" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('shop.review_review_id_seq'::regclass)" digits="0" id="0" name="review_id" nullable="false" remarks="" size="10" type="serial" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="product_id" nullable="false" remarks="" size="10" type="int4" typeCode="4">
+            <parent catalog="shopdb" column="product_id" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="shop" table="product"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="customer_id" nullable="false" remarks="" size="10" type="int4" typeCode="4">
+            <parent catalog="shopdb" column="customer_id" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="shop" table="customer"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="rating" nullable="true" remarks="" size="5" type="int2" typeCode="5"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="body" nullable="true" remarks="" size="2147483647" type="text" typeCode="12"/>
+         <primaryKey column="review_id" sequenceNumberInPK="1"/>
+         <index name="review_pkey" unique="true">
+            <column ascending="true" name="review_id"/>
+         </index>
+      </table>
+      <table catalog="shopdb" name="shipment" numRows="80" remarks="" schema="shop" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('shop.shipment_shipment_id_seq'::regclass)" digits="0" id="0" name="shipment_id" nullable="false" remarks="" size="10" type="serial" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="order_id" nullable="false" remarks="" size="10" type="int4" typeCode="4">
+            <parent catalog="shopdb" column="order_id" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="shop" table="orders"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="carrier" nullable="true" remarks="" size="2147483647" type="text" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="6" id="3" name="shipped_at" nullable="true" remarks="" size="35" type="timestamptz" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="tracking_no" nullable="true" remarks="" size="2147483647" type="text" typeCode="12"/>
+         <primaryKey column="shipment_id" sequenceNumberInPK="1"/>
+         <index name="shipment_pkey" unique="true">
+            <column ascending="true" name="shipment_id"/>
+         </index>
+      </table>
+      <table catalog="shopdb" name="supplier" remarks="" schema="shop" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('shop.supplier_supplier_id_seq'::regclass)" digits="0" id="0" name="supplier_id" nullable="false" remarks="" size="10" type="serial" typeCode="4">
+            <child catalog="shopdb" column="supplier_id" foreignKey="product_supplier_id_fkey" implied="false" onDeleteCascade="false" schema="shop" table="product"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="name" nullable="false" remarks="" size="2147483647" type="text" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="country_id" nullable="true" remarks="" size="10" type="int4" typeCode="4">
+            <parent catalog="shopdb" column="country_id" foreignKey="supplier_country_id_fkey" implied="false" onDeleteCascade="false" schema="shop" table="country"/>
+         </column>
+         <primaryKey column="supplier_id" sequenceNumberInPK="1"/>
+         <index name="supplier_pkey" unique="true">
+            <column ascending="true" name="supplier_id"/>
+         </index>
+      </table>
+      <table catalog="shopdb" name="v_order_totals" numRows="0" remarks="" schema="shop" type="VIEW" viewSql=" SELECT o.order_id,&#10;    o.customer_id,&#10;    sum(((oi.quantity)::numeric * oi.unit_price)) AS total&#10;   FROM (shop.orders o&#10;     JOIN shop.order_item oi USING (order_id))&#10;  GROUP BY o.order_id, o.customer_id;">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="order_id" nullable="true" remarks="" size="10" type="int4" typeCode="4">
+            <parent catalog="shopdb" column="order_id" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="shop" table="orders"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="customer_id" nullable="true" remarks="" size="10" type="int4" typeCode="4">
+            <parent catalog="shopdb" column="customer_id" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="shop" table="customer"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="total" nullable="true" remarks="" size="0" type="numeric" typeCode="2"/>
+      </table>
+   </tables>
+</database>
